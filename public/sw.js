@@ -1,6 +1,6 @@
 /* INSTAR service worker. Offline school. Kill switch at top. */
 const KILL = false;
-const CACHE = "instar-1.2.0";
+const CACHE = "instar-1.2.1";
 const PRECACHE = [
   "/",
   "/workbench/",
@@ -91,13 +91,18 @@ self.addEventListener("fetch", function (event) {
   }
 });
 
+function remember(request, res) {
+  if (!res || res.status !== 200) return;
+  const copy = res.clone();
+  caches.open(CACHE).then(function (cache) {
+    cache.put(request, copy);
+  });
+}
+
 function networkFirst(request) {
   return fetch(request)
     .then(function (res) {
-      const copy = res.clone();
-      caches.open(CACHE).then(function (cache) {
-        cache.put(request, copy);
-      });
+      remember(request, res);
       return res;
     })
     .catch(function () {
@@ -111,10 +116,7 @@ function cacheFirst(request) {
   return caches.match(request).then(function (hit) {
     if (hit) return hit;
     return fetch(request).then(function (res) {
-      const copy = res.clone();
-      caches.open(CACHE).then(function (cache) {
-        cache.put(request, copy);
-      });
+      remember(request, res);
       return res;
     });
   });

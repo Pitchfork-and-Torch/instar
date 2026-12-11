@@ -102,6 +102,11 @@
       map[p[0]] = p[1];
     });
     const max = pairs.length ? pairs[0][1] : 1;
+    const summary = pairs.length
+      ? pairs.slice(0, 6).map(function (p) { return p[0] + " " + p[1]; }).join(", ")
+      : "no letters";
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", "Letter frequency: " + summary);
     box.innerHTML = LETTERS.map(function (L) {
       const n = map[L] || 0;
       const h = max ? Math.max(n ? 4 : 2, Math.round((n / max) * 60)) : 2;
@@ -192,6 +197,12 @@
     const d = R.modinv(e, phi);
     step("pq", true, "p = " + fac[0] + "   q = " + fac[1]);
     step("phi", true, "phi = (p-1)(q-1) = " + phi);
+    if (d == null) {
+      step("d", true, "no inverse for this e");
+      step("plain", false, "plaintext");
+      setText("r-out", "e and phi are not coprime");
+      return;
+    }
     step("d", true, "d = e^-1 mod phi = " + d);
     const cs = val("r-c")
       .split(",")
@@ -229,6 +240,10 @@
     let e = 17;
     if (phi % e === 0) e = 3;
     const d = R.modinv(e, phi);
+    if (d == null) {
+      setText("r-forge", "e and phi are not coprime");
+      return;
+    }
     const cs = msg.split("").map(function (ch) {
       return R.modexp(ch.charCodeAt(0), e, n);
     });
@@ -307,8 +322,14 @@
   async function runSpec(file) {
     const f = file || currentFile("p-file");
     if (!f) return;
-    await INSTAR_SPEC.drawFile(f, $("p-can"), specOpts());
-    pushHist("spec", f.name);
+    const can = $("p-can");
+    try {
+      await INSTAR_SPEC.drawFile(f, can, specOpts());
+      if (can) can.setAttribute("aria-label", "Spectrogram");
+      pushHist("spec", f.name);
+    } catch (err) {
+      if (can) can.setAttribute("aria-label", "Spectrogram did not paint");
+    }
   }
 
   function bindTabs() {
@@ -390,7 +411,15 @@
   }
 
   async function fetchJournal() {
-    const text = await (await fetch("/library/soil-journal.txt")).text();
+    let text = "";
+    try {
+      const res = await fetch("/library/soil-journal.txt");
+      if (!res.ok) throw new Error("missing");
+      text = await res.text();
+    } catch (err) {
+      setText("b-out", "The journal did not load.");
+      return;
+    }
     $("b-text").value = text;
     if (!$("b-co").value && window.INSTAR_PUZZLE) {
       $("b-co").value = (INSTAR_PUZZLE.bookCoords || []).join(" ");
@@ -440,13 +469,19 @@
       runSpec();
     });
     $("p-sample").addEventListener("click", async function () {
-      const res = await fetch("/media/emergence.wav");
-      const blob = await res.blob();
-      const f = new File([blob], "emergence.wav");
-      const dt = new DataTransfer();
-      dt.items.add(f);
-      $("p-file").files = dt.files;
-      await runSpec(f);
+      const can = $("p-can");
+      try {
+        const res = await fetch("/media/emergence.wav");
+        if (!res.ok) throw new Error("missing");
+        const blob = await res.blob();
+        const f = new File([blob], "emergence.wav");
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        $("p-file").files = dt.files;
+        await runSpec(f);
+      } catch (err) {
+        if (can) can.setAttribute("aria-label", "Spectrogram did not paint");
+      }
     });
     ["p-nfft", "p-hop", "p-gain"].forEach(function (id) {
       $(id).addEventListener("change", function () {

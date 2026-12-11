@@ -140,7 +140,9 @@
       rail = document.createElement("nav");
       rail.className = "molt-rail";
       rail.setAttribute("aria-label", "Skins shed");
-      document.body.appendChild(rail);
+      const top = document.getElementById("top");
+      if (top) top.insertAdjacentElement("afterend", rail);
+      else document.body.appendChild(rail);
     }
     const s = load();
     const n = depth();

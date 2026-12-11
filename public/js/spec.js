@@ -2,14 +2,17 @@
 (function () {
   async function drawFile(file, canvas, opts) {
     const ctxA = new (window.AudioContext || window.webkitAudioContext)();
-    const buf = await ctxA.decodeAudioData(await file.arrayBuffer());
-    drawBuffer(buf, canvas, opts);
-    ctxA.close();
+    try {
+      const buf = await ctxA.decodeAudioData(await file.arrayBuffer());
+      drawBuffer(buf, canvas, opts);
+    } finally {
+      ctxA.close();
+    }
   }
   function drawBuffer(buf, canvas, opts) {
     opts = opts || {};
     const data = buf.getChannelData(0);
-    const w = (canvas.width = canvas.clientWidth * 2 || 1200);
+    const w = (canvas.width = Math.max(2, Math.floor(canvas.clientWidth * 2) || 1200));
     const h = (canvas.height = 440);
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#000";
@@ -20,9 +23,16 @@
     let hop = Number(opts.hop) || Math.floor(nfft / 4);
     if (hop < 32) hop = 32;
     const gain = Number(opts.gain) || 80;
-    const cols = Math.min(w, Math.floor((data.length - nfft) / hop));
+    if (data.length < nfft) return;
+    const total = Math.floor((data.length - nfft) / hop);
+    if (total < 1) return;
+    // Sample the whole recording into the frame. A 1px column from hop 0
+    // clips the end on a narrow screen and leaves a wide screen mostly blank.
+    const cols = Math.min(total, w);
+    const colW = w / cols;
     for (let x = 0; x < cols; x++) {
-      const off = x * hop;
+      const src = cols <= 1 ? 0 : Math.min(total - 1, Math.round((x * (total - 1)) / (cols - 1)));
+      const off = src * hop;
       const re = new Float64Array(nfft);
       const im = new Float64Array(nfft);
       for (let i = 0; i < nfft; i++) {
@@ -30,6 +40,8 @@
         re[i] = (data[off + i] || 0) * win;
       }
       fft(re, im);
+      const x0 = Math.floor(x * colW);
+      const x1 = Math.max(x0 + 1, Math.floor((x + 1) * colW));
       for (let y = 0; y < h; y++) {
         const bin = Math.floor(((h - 1 - y) / h) * (nfft / 2));
         const mag = Math.log10(1 + Math.hypot(re[bin], im[bin]) * gain);
@@ -38,7 +50,7 @@
         const g = Math.floor(10 + t * 140);
         const b = Math.floor(4 + t * 40);
         ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
-        ctx.fillRect(x, y, 1, 1);
+        ctx.fillRect(x0, y, x1 - x0, 1);
       }
     }
   }
