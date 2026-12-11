@@ -48,7 +48,7 @@
     var rows = Object.keys(INSTAR_RUNES.MAP).map(function (k) {
       return "<tr><td>" + k + "</td><td>" + INSTAR_RUNES.MAP[k] + "</td></tr>";
     }).join("");
-    document.getElementById("tbl").innerHTML = "<tr><th>Rune</th><th>Sound</th></tr>" + rows;
+    document.getElementById("tbl").innerHTML = "<caption class=\"sr-only\">Futhorc sound values</caption><tr><th scope=\"col\">Rune</th><th scope=\"col\">Sound</th></tr>" + rows;
     document.getElementById("dec").addEventListener("click", function () {
       document.getElementById("lat").textContent = INSTAR_RUNES.decode(document.getElementById("runes").textContent);
     });

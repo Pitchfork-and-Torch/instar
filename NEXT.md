@@ -1,6 +1,6 @@
 # INSTAR next
 
-v1.2.0 Continue the molt is live. GitHub latest-only `v1.2.0`. Do not bump until a cut.
+v1.2.1 is the current patch. Do not bump again until the next cut.
 
 `INSTAR.resume()` is a real chamber path (never a hash). Complete molt hides Continue. Gate `#status` is a live region. Skip uses clip + :focus. Manual locked headings speak "locked". `unit_lab.js` boots `core.js`. Playwright covers continue from storage.
 

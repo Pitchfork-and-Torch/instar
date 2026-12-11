@@ -39,6 +39,8 @@ ok("caesar-nan", C.caesar("KHOOR", NaN) === "KHOOR");
 ok("caesar-word-key", C.caesar("KHOOR", "TIBERIVS") === "KHOOR");
 ok("vig", C.vigenere("LXFOPVEFRNHR", "LEMON", true) === "ATTACKATDAWN");
 ok("book", C.book("alpha\nbeta gamma\n", "2:2") === "gamma");
+ok("book-empty", C.book("alpha\nbeta gamma\n", "") === "");
+ok("book-blank", C.book("alpha\n", "   ") === "");
 ok("freq", C.freq("AAAABB")[0][0] === "A");
 ok("rune-round", R.decode(R.encode("EMERGE")) === "EMERGE");
 ok("rsa-fac", JSON.stringify(A.factor(3139)) === "[43,73]");

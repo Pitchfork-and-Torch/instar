@@ -60,9 +60,10 @@
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
   }
   function book(text, coords) {
+    const raw = String(coords || "").trim();
+    if (!raw) return "";
     const lines = String(text || "").split(/\r?\n/);
-    return String(coords || "")
-      .trim()
+    return raw
       .split(/\s+/)
       .map((tok) => {
         const m = tok.match(/^(\d+):(\d+)$/);
