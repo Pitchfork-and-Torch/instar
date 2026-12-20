@@ -5,19 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Song - INSTAR</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080705">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="/fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="/css/instar.css">
+  <link rel="stylesheet" href="/css/instar.css?v=1.3.0">
+  <script src="/js/core.js?v=1.3.0"></script>
 </head>
-<body>
+<body data-page="song">
   <a class="skip" href="#main">Skip to song</a>
   <header class="top" id="top"></header>
-  <main class="wrap" id="main">
+  <noscript><p class="noscript">INSTAR runs in your browser. Turn on JavaScript to open the gates and the benches.</p></noscript>
+  <main class="wrap" id="main" tabindex="-1">
     <p class="kicker">Instar IV · Song</p>
     <h1 class="stage">Do not listen. Look.</h1>
     <p class="lede">Cicada wrote in spectrograms: a message you only see when time is the X axis and frequency is the Y. The 2012 audio was not a riddle in lyrics. It was a picture in heat.</p>
     <p class="note"><a href="/media/emergence.wav">/media/emergence.wav</a> &nbsp; Paint it here, or in Audacity / Sonic Visualiser.</p>
-    <audio controls src="/media/emergence.wav" aria-label="Emergence recording" style="width:100%; margin:16px 0;"></audio>
+    <audio class="player" controls preload="metadata" src="/media/emergence.wav" aria-label="Emergence recording"></audio>
     <div class="sliders">
       <label>FFT
         <select class="field-ctl" id="nfft">
@@ -34,14 +45,14 @@
         <input id="gain" type="number" value="80" min="20" max="200" step="10">
       </label>
     </div>
-    <canvas class="spec" id="spec" aria-label="Spectrogram"></canvas>
+    <canvas class="spec" id="spec" role="img" aria-label="Spectrogram, not painted yet"></canvas>
     <div class="row">
       <button type="button" id="paint">Paint spectrogram</button>
       <a class="btn" href="/workbench/#spec">Open the spectrogram bench</a>
     </div>
-    <form id="gate" style="max-width:36rem; margin-top:22px;">
+    <form class="gate-narrow" id="gate">
       <label class="field" for="guess">What the heat says</label>
-      <input id="guess" name="guess" type="text" autocomplete="off" spellcheck="false" required aria-describedby="status">
+      <input id="guess" name="guess" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="status">
       <div class="row"><button type="submit">Molt</button></div>
     </form>
     <p class="note" id="status" role="status" aria-live="polite"></p>
@@ -51,43 +62,8 @@
     </article>
   </main>
   <footer class="foot" id="foot"></footer>
-  <script src="/js/puzzle.js"></script>
-  <script src="/js/core.js"></script>
-  <script src="/js/spec.js"></script>
-  <script>
-    INSTAR.mountChrome("song");
-    INSTAR.mountFoot();
-    INSTAR.mark("tunnel");
-    document.getElementById("paint").addEventListener("click", async function () {
-      const canvas = document.getElementById("spec");
-      const status = document.getElementById("status");
-      try {
-        const res = await fetch("/media/emergence.wav");
-        if (!res.ok) throw new Error("missing");
-        const blob = await res.blob();
-        await INSTAR_SPEC.drawFile(new File([blob], "emergence.wav"), canvas, {
-          nfft: document.getElementById("nfft").value,
-          hop: document.getElementById("hop").value,
-          gain: document.getElementById("gain").value
-        });
-      } catch (err) {
-        if (canvas) canvas.setAttribute("aria-label", "Spectrogram did not paint");
-        if (status) {
-          status.className = "note bad";
-          status.textContent = "The spectrogram did not paint.";
-        }
-      }
-    });
-    INSTAR.bindGate({
-      form: "gate",
-      input: "guess",
-      status: "status",
-      brief: "brief",
-      hash: "song",
-      stage: "song",
-      next: "/prime/",
-      okText: "A prime year is a lock."
-    });
-  </script>
+  <script src="/js/puzzle.js?v=1.3.0"></script>
+  <script src="/js/spec.js?v=1.3.0"></script>
+  <script src="/js/pages.js?v=1.3.0"></script>
 </body>
 </html>

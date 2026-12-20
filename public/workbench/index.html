@@ -7,13 +7,18 @@
   <meta name="description" content="Open laboratory for Atbash, Vigenere, book ciphers, LSB bit planes, spectrograms, toy RSA, and futhorc runes. Nothing here solves Liber Primus.">
   <link rel="canonical" href="https://instar.jonbailey.xyz/workbench/">
   <meta name="theme-color" content="#080705">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="INSTAR">
+  <meta name="apple-mobile-web-app-title" content="INSTAR">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:title" content="Workbench - INSTAR">
   <meta property="og:description" content="Open laboratory for Cicada 3301 tradecraft. Nothing here solves Liber Primus.">
   <meta property="og:url" content="https://instar.jonbailey.xyz/workbench/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="INSTAR">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -23,37 +28,42 @@
   <meta name="twitter:creator" content="@suddenlyjon">
   <meta name="twitter:title" content="Workbench - INSTAR">
   <meta name="twitter:description" content="Open laboratory for Cicada 3301 tradecraft. Nothing here solves Liber Primus.">
-  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta name="twitter:image:alt" content="INSTAR: a cicada wing in dark soil">
   <link rel="alternate" type="text/plain" href="https://instar.jonbailey.xyz/llms.txt">
-  <link rel="icon" href="/media/seal.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/media/seal.jpg">
+  <link rel="preload" href="/fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="/fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="/css/instar.css">
+  <link rel="stylesheet" href="/css/instar.css?v=1.3.0">
+  <script src="/js/core.js?v=1.3.0"></script>
   <!--
     Tools rust in the open. Nothing here is a secret service.
     Keyboard: 1-7 tools. / focus. ? why this mattered.
   -->
 </head>
-<body>
+<body data-page="workbench">
   <a class="skip" href="#main">Skip to workbench</a>
   <header class="top" id="top"></header>
-  <main class="wrap" id="main">
+  <noscript><p class="noscript">INSTAR runs in your browser. Turn on JavaScript to open the gates and the benches.</p></noscript>
+  <main class="wrap" id="main" tabindex="-1">
     <p class="kicker">Tools</p>
     <h1 class="stage">Workbench</h1>
     <p class="lede">The same moves, in the open. Nothing here is a secret service. Everything here is a habit.</p>
     <p class="kb-hint">Keys <kbd>1</kbd>-<kbd>7</kbd> change tools. <kbd>/</kbd> focuses the instrument. <kbd>?</kbd> opens why. Nothing here solves Liber Primus.</p>
     <div class="work-grid">
       <div class="tools" id="tabs" role="tablist" aria-label="Laboratory">
-        <button type="button" role="tab" aria-selected="true" aria-controls="classical" id="tab-classical" data-tab="classical" tabindex="0">Classical <kbd>1</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="book" id="tab-book" data-tab="book" tabindex="-1">Book <kbd>2</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="stego" id="tab-stego" data-tab="stego" tabindex="-1">LSB / strings <kbd>3</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="spec" id="tab-spec" data-tab="spec" tabindex="-1">Spectrogram <kbd>4</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="rsa" id="tab-rsa" data-tab="rsa" tabindex="-1">Toy RSA <kbd>5</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="runes" id="tab-runes" data-tab="runes" tabindex="-1">Runes <kbd>6</kbd></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="hash" id="tab-hash" data-tab="hash" tabindex="-1">Hash <kbd>7</kbd></button>
+        <button type="button" role="tab" aria-selected="true" aria-controls="classical" id="tab-classical" data-tab="classical" tabindex="0">Classical <kbd aria-hidden="true">1</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="book" id="tab-book" data-tab="book" tabindex="-1">Book <kbd aria-hidden="true">2</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="stego" id="tab-stego" data-tab="stego" tabindex="-1">LSB / strings <kbd aria-hidden="true">3</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="spec" id="tab-spec" data-tab="spec" tabindex="-1">Spectrogram <kbd aria-hidden="true">4</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="rsa" id="tab-rsa" data-tab="rsa" tabindex="-1">Toy RSA <kbd aria-hidden="true">5</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="runes" id="tab-runes" data-tab="runes" tabindex="-1">Runes <kbd aria-hidden="true">6</kbd></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="hash" id="tab-hash" data-tab="hash" tabindex="-1">Hash <kbd aria-hidden="true">7</kbd></button>
       </div>
       <div>
         <section class="panel" id="classical" role="tabpanel" aria-labelledby="tab-classical">
@@ -82,15 +92,15 @@
             <option value="a1-to">Letters to A1Z26</option>
           </select>
           <label class="field" for="c-key">Key / shift</label>
-          <input id="c-key" type="text" value="TIBERIVS CLAVDIVS CAESAR" autocomplete="off" spellcheck="false">
+          <input id="c-key" type="text" value="TIBERIVS CLAVDIVS CAESAR" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
           <div class="duo">
             <div>
               <label class="field" for="c-in">Plain or cipher</label>
-              <textarea id="c-in" spellcheck="false"></textarea>
+              <textarea id="c-in" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
             </div>
             <div>
-              <p class="field">Live result</p>
-              <pre class="cipher" id="c-out"></pre>
+              <p class="field" id="c-out-label">Live result</p>
+              <pre class="cipher plain" id="c-out" aria-labelledby="c-out-label"></pre>
             </div>
           </div>
           <p class="field">Frequency (result)</p>
@@ -105,15 +115,15 @@
             <p>A book cipher borrows a shared volume so the ciphertext is only coordinates. Count from 1. Strip punctuation after you land on the word. Cicada pointed at scripture, poems, and later their own rune book. Always fetch the file. Never trust a summary of a book you have not opened.</p>
           </details>
           <label class="field" for="b-text">Volume</label>
-          <textarea id="b-text" placeholder="Paste a volume, or fetch the soil journal." spellcheck="false"></textarea>
+          <textarea id="b-text" placeholder="Paste a volume, or fetch the soil journal." autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
           <label class="field" for="b-co">Coordinates (line:word, 1-based)</label>
           <input id="b-co" type="text" placeholder="7:3 11:1 13:7" autocomplete="off" spellcheck="false">
           <div class="row">
             <button type="button" id="b-go">Read</button>
             <button type="button" id="b-fetch">Fetch soil journal</button>
           </div>
-          <div class="book-lines" id="b-lines" aria-label="Numbered volume"></div>
-          <pre class="cipher" id="b-out" style="letter-spacing:0;"></pre>
+          <div class="book-lines" id="b-lines" role="group" aria-label="Numbered volume" tabindex="0"></div>
+          <pre class="cipher plain" id="b-out" aria-label="Words read"></pre>
         </section>
 
         <section class="panel" id="stego" role="tabpanel" aria-labelledby="tab-stego" hidden>
@@ -147,12 +157,12 @@
               <input id="s-min" type="number" value="8" min="4" max="32">
             </label>
           </div>
-          <canvas class="plane" id="s-plane" aria-label="Bit plane"></canvas>
+          <canvas class="plane" id="s-plane" role="img" aria-label="Bit plane"></canvas>
           <div class="row">
             <button type="button" id="s-lsb">LSB extract</button>
             <button type="button" id="s-str">Strings</button>
           </div>
-          <pre class="cipher" id="s-out" style="letter-spacing:0; white-space:pre-wrap;"></pre>
+          <pre class="cipher plain" id="s-out" aria-label="Extracted text"></pre>
         </section>
 
         <section class="panel" id="spec" role="tabpanel" aria-labelledby="tab-spec" hidden>
@@ -182,7 +192,7 @@
             <button type="button" id="p-go">Paint</button>
             <button type="button" id="p-sample">Paint emergence.wav</button>
           </div>
-          <canvas class="spec" id="p-can" aria-label="Spectrogram"></canvas>
+          <canvas class="spec" id="p-can" role="img" aria-label="Spectrogram, not painted yet"></canvas>
         </section>
 
         <section class="panel" id="rsa" role="tabpanel" aria-labelledby="tab-rsa" hidden>
@@ -204,22 +214,22 @@
             <p class="step" data-step="d">d = e^-1 mod phi</p>
             <p class="step" data-step="plain">plaintext</p>
           </div>
-          <pre class="cipher" id="r-out" style="letter-spacing:0;"></pre>
+          <pre class="cipher plain" id="r-out" aria-label="Plaintext"></pre>
           <p class="field">Forge a classroom pair</p>
           <div class="duo">
             <div>
               <label class="field" for="r-p">p</label>
-              <input id="r-p" type="text" value="61">
+              <input id="r-p" type="text" value="61" inputmode="numeric">
             </div>
             <div>
               <label class="field" for="r-q">q</label>
-              <input id="r-q" type="text" value="53">
+              <input id="r-q" type="text" value="53" inputmode="numeric">
             </div>
           </div>
           <label class="field" for="r-msg">Message (short)</label>
-          <input id="r-msg" type="text" maxlength="12" placeholder="HELLO">
+          <input id="r-msg" type="text" maxlength="12" placeholder="HELLO" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
           <div class="row"><button type="button" id="r-forge-go">Encrypt with p, q</button></div>
-          <pre class="cipher" id="r-forge" style="letter-spacing:0; white-space:pre-wrap;"></pre>
+          <pre class="cipher plain" id="r-forge" aria-label="Forged pair"></pre>
         </section>
 
         <section class="panel" id="runes" role="tabpanel" aria-labelledby="tab-runes" hidden>
@@ -233,9 +243,9 @@
             <option value="carve">Latin to runes</option>
           </select>
           <label class="field" for="u-in">Text</label>
-          <textarea id="u-in" spellcheck="false"></textarea>
+          <textarea id="u-in" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
           <div class="row"><button type="button" id="u-go">Transliterate</button></div>
-          <pre class="cipher" id="u-out" style="letter-spacing:0;"></pre>
+          <pre class="cipher plain" id="u-out" aria-label="Transliteration"></pre>
         </section>
 
         <section class="panel" id="hash" role="tabpanel" aria-labelledby="tab-hash" hidden>
@@ -244,25 +254,25 @@
             <p>INSTAR stores progress as SHA-256 of a normalized guess: lowercase, letters and digits only. The hash is a lock, not a hint. You can hash here. You cannot invert here. A 512-bit dump can also be a payload: the page 56 lab at <a href="/husk/">/husk/</a> reads published bits. It does not invert SHA-512.</p>
           </details>
           <label class="field" for="h-in">Guess</label>
-          <input id="h-in" type="text" autocomplete="off" spellcheck="false">
+          <input id="h-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
           <p class="note">Normalized form: <span id="h-norm">(empty after normalize)</span></p>
           <div class="row"><button type="button" id="h-go">SHA-256</button></div>
-          <pre class="cipher" id="h-out" style="letter-spacing:0; word-break:break-all;"></pre>
+          <pre class="cipher plain" id="h-out" aria-label="SHA-256 digest"></pre>
         </section>
 
+        <p class="note" id="bench-status" role="status" aria-live="polite"></p>
         <ol class="hist" id="hist" aria-label="Recent instrument output"></ol>
       </div>
     </div>
   </main>
   <footer class="foot" id="foot"></footer>
-  <script src="/js/puzzle.js"></script>
-  <script src="/js/core.js"></script>
-  <script src="/js/ciphers.js"></script>
-  <script src="/js/stego.js"></script>
-  <script src="/js/spec.js"></script>
-  <script src="/js/rsa.js"></script>
-  <script src="/js/runes.js"></script>
-  <script src="/js/workbench.js"></script>
+  <script src="/js/puzzle.js?v=1.3.0"></script>
+  <script src="/js/ciphers.js?v=1.3.0"></script>
+  <script src="/js/stego.js?v=1.3.0"></script>
+  <script src="/js/spec.js?v=1.3.0"></script>
+  <script src="/js/rsa.js?v=1.3.0"></script>
+  <script src="/js/runes.js?v=1.3.0"></script>
+  <script src="/js/workbench.js?v=1.3.0"></script>
   <script defer src="https://hits.jonbailey.xyz/c.js" data-site="instar"></script>
 </body>
 </html>

@@ -35,25 +35,45 @@
     emerge: "An unused door is a file, not a picture.",
   };
 
-  function load() {
+  /* Storage can be blocked or full. Progress then lasts for this visit only. */
+  const memory = {};
+  function read(key) {
     try {
-      return JSON.parse(localStorage.getItem(KEY) || "{}");
+      const raw = localStorage.getItem(key);
+      if (raw !== null) return raw;
+    } catch {
+      /* fall through to memory */
+    }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null;
+  }
+  function write(key, value) {
+    memory[key] = value;
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      /* kept in memory */
+    }
+  }
+  function readObject(key) {
+    try {
+      const data = JSON.parse(read(key) || "{}");
+      return data && typeof data === "object" && !Array.isArray(data) ? data : {};
     } catch {
       return {};
     }
   }
+
+  function load() {
+    return readObject(KEY);
+  }
   function save(state) {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    write(KEY, JSON.stringify(state));
   }
   function prefs() {
-    try {
-      return Object.assign({ listen: false, rail: false }, JSON.parse(localStorage.getItem(PREFS) || "{}"));
-    } catch {
-      return { listen: false, rail: false };
-    }
+    return Object.assign({ listen: false, rail: false }, readObject(PREFS));
   }
   function savePrefs(p) {
-    localStorage.setItem(PREFS, JSON.stringify(p));
+    write(PREFS, JSON.stringify(p));
   }
   function mark(id) {
     const s = load();
@@ -101,6 +121,7 @@
       .replace(/[^a-z0-9]/g, "");
   }
   async function sha256(s) {
+    if (!window.crypto || !crypto.subtle) throw new Error("SHA-256 needs a secure (https) page.");
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(norm(s)));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
@@ -253,7 +274,11 @@
     if (!("serviceWorker" in navigator)) return;
     if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1")
       return;
-    navigator.serviceWorker.register("/sw.js").catch(function () {});
+    const register = function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    };
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register);
   }
 
   function mountChrome(active) {
@@ -267,7 +292,7 @@
     top.innerHTML =
       '<div class="brand-island">' +
       xPill() +
-      '<a class="wordmark" href="/">INSTAR</a></div>' +
+      '<a class="wordmark" href="/" aria-label="INSTAR, hello">INSTAR</a></div>' +
       '<nav class="nav" aria-label="Primary">' +
       links
         .map(([href, label, id]) => {
@@ -286,8 +311,8 @@
     const on = prefs().listen;
     const skins = !!prefs().rail;
     el.innerHTML =
-      '<span>Original work. Not Cicada 3301. A school, not a recruiter. Not a Liber Primus solve.</span>' +
-      '<span class="habits">' +
+      '<p class="foot-note">Original work. Not Cicada 3301. A school, not a recruiter. Not a Liber Primus solve.</p>' +
+      '<div class="habits">' +
       '<button type="button" id="listen-btn" aria-pressed="' +
       (on ? "true" : "false") +
       '" title="Name the next habit, never the answer">' +
@@ -299,7 +324,7 @@
       (skins ? "Showing skins" : "Skins") +
       "</button>" +
       '<a href="/workbench/">Workbench</a>' +
-      '<a href="/manual/">Field manual</a></span>';
+      '<a href="/manual/">Field manual</a></div>';
     const btn = document.getElementById("listen-btn");
     if (btn) btn.addEventListener("click", toggleListen);
     const skinsBtn = document.getElementById("skins-btn");
@@ -322,7 +347,16 @@
     if (has(opts.stage) && brief) brief.hidden = false;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const ok = await check(opts.hash, input.value);
+      let ok = false;
+      try {
+        ok = await check(opts.hash, input.value);
+      } catch {
+        if (status) {
+          status.className = "note bad";
+          status.textContent = "This browser could not check the answer. Open the page over https and try again.";
+        }
+        return;
+      }
       if (ok) {
         mark(opts.stage);
         input.setAttribute("aria-invalid", "false");
