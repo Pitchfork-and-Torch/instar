@@ -5,21 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not every door - INSTAR</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080705">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="/fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="/css/instar.css">
+  <link rel="stylesheet" href="/css/instar.css?v=1.3.0">
+  <script src="/js/core.js?v=1.3.0"></script>
 </head>
-<body>
+<body data-page="miss">
   <a class="skip" href="#main">Skip to miss</a>
   <header class="top" id="top"></header>
-  <main class="hello" id="main">
+  <noscript><p class="noscript">INSTAR runs in your browser. Turn on JavaScript to open the gates and the benches.</p></noscript>
+  <main class="hello miss" id="main" tabindex="-1">
     <div class="hello-inner">
-      <h1 style="font-size:clamp(2rem,8vw,4rem);">Not every door is a door.</h1>
-      <p class="whisper"><a href="/">Begin again</a></p>
+      <p class="kicker">404</p>
+      <h1>Not every door is a door.</h1>
+      <p class="disclaimer">Nothing is buried at this address.</p>
+      <p class="row miss-doors">
+        <a class="btn" href="/">Begin again</a>
+        <a class="btn quiet" href="/workbench/">Workbench</a>
+        <a class="btn quiet" href="/manual/">Field manual</a>
+      </p>
     </div>
   </main>
   <footer class="foot" id="foot"></footer>
-  <script src="/js/core.js"></script>
-  <script>INSTAR.mountChrome(""); INSTAR.mountFoot();</script>
+  <script src="/js/pages.js?v=1.3.0"></script>
 </body>
 </html>

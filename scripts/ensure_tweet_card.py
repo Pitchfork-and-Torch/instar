@@ -11,6 +11,7 @@
 #   - hello hits snippet loses slug instar
 #   - workbench / manual share cards disagree on og.jpg?v=
 #   - puzzle.js / sw.js / README version drifted from the card
+#   - a page loads /css/ or /js/ without the matching ?v=
 from __future__ import annotations
 
 import json
@@ -33,6 +34,7 @@ OG_URL = re.compile(r"^https://instar\.jonbailey\.xyz/og\.jpg\?v=([0-9]+(?:\.[0-
 HITS = re.compile(r'hits\.jonbailey\.xyz/c\.js[^>]*data-site="instar"')
 PUZZLE_V = re.compile(r'"v"\s*:\s*"([^"]+)"')
 SW_CACHE = re.compile(r'CACHE\s*=\s*"instar-([^"]+)"')
+ASSET = re.compile(r'(?:src|href)="(/(?:css|js)/[^"?]+)(?:\?v=([^"]*))?"')
 DOORS = (
     ("/workbench/", "workbench/index.html"),
     ("/manual/", "manual/index.html"),
@@ -156,6 +158,15 @@ def house_version_fails(ver: str) -> list[str]:
     return fails
 
 
+def asset_version_fails(rel: str, html: str, ver: str) -> list[str]:
+    """Styles and scripts carry ?v= so a new cut never pairs with stale files."""
+    fails: list[str] = []
+    for m in ASSET.finditer(html):
+        if m.group(2) != ver:
+            fails.append(rel + " loads " + m.group(1) + " without ?v=" + ver)
+    return fails
+
+
 def jpeg_ok(path: Path) -> bool:
     try:
         head = path.read_bytes()[:3]
@@ -194,6 +205,13 @@ def scan_hello() -> list[str]:
             door_card_fails(rel, path.read_text(encoding="utf-8"), ver, HOST + url)
         )
     fails.extend(house_version_fails(ver))
+    if ver:
+        for path in sorted(PUB.rglob("*.html")):
+            fails.extend(
+                asset_version_fails(
+                    path.relative_to(PUB).as_posix(), path.read_text(encoding="utf-8"), ver
+                )
+            )
     return fails
 
 
@@ -241,6 +259,13 @@ def self_check() -> list[str]:
         HOST + "/workbench/",
     ):
         fails.append("workbench version drift not flagged")
+    tag = '<script src="/js/core.js?v=1.1.1"></script><link rel="stylesheet" href="/css/instar.css?v=1.1.1">'
+    if asset_version_fails("index.html", tag, "1.1.1"):
+        fails.append("honest asset version flagged")
+    if not asset_version_fails("index.html", tag, "1.1.2"):
+        fails.append("asset version drift not flagged")
+    if not asset_version_fails("index.html", '<script src="/js/core.js"></script>', "1.1.1"):
+        fails.append("unversioned asset not flagged")
     return fails
 
 
@@ -256,7 +281,7 @@ def main() -> int:
             print("  " + item, file=sys.stderr)
         return 1
     print("TWEET CARD OK")
-    print("hello og.jpg?v= , tweet card, JSON-LD, llms.txt, door cards, and house versions agree.")
+    print("hello og.jpg?v= , tweet card, JSON-LD, llms.txt, door cards, house versions, and asset ?v= agree.")
     print("This is not a decipherment. No version was bumped.")
     return 0
 

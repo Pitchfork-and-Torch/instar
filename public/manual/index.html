@@ -7,13 +7,18 @@
   <meta name="description" content="Field manual for the cryptography Cicada 3301 actually used. A school, not a Liber Primus solve.">
   <link rel="canonical" href="https://instar.jonbailey.xyz/manual/">
   <meta name="theme-color" content="#080705">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="INSTAR">
+  <meta name="apple-mobile-web-app-title" content="INSTAR">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:title" content="Field manual - INSTAR">
   <meta property="og:description" content="Field notes for Cicada 3301 tradecraft. A school, not a Liber Primus solve.">
   <meta property="og:url" content="https://instar.jonbailey.xyz/manual/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="INSTAR">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -23,24 +28,29 @@
   <meta name="twitter:creator" content="@suddenlyjon">
   <meta name="twitter:title" content="Field manual - INSTAR">
   <meta name="twitter:description" content="Field notes for Cicada 3301 tradecraft. A school, not a Liber Primus solve.">
-  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta name="twitter:image:alt" content="INSTAR: a cicada wing in dark soil">
   <link rel="alternate" type="text/plain" href="https://instar.jonbailey.xyz/llms.txt">
-  <link rel="icon" href="/media/seal.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/media/seal.jpg">
+  <link rel="preload" href="/fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="/fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="/css/instar.css">
+  <link rel="stylesheet" href="/css/instar.css?v=1.3.0">
+  <script src="/js/core.js?v=1.3.0"></script>
 </head>
-<body>
+<body data-page="manual">
   <a class="skip" href="#main">Skip to field notes</a>
   <header class="top" id="top"></header>
-  <main class="wrap manual" id="main">
+  <noscript><p class="noscript">INSTAR runs in your browser. Turn on JavaScript to open the gates and the benches.</p></noscript>
+  <main class="wrap prose manual" id="main" tabindex="-1">
     <p class="kicker">Manual</p>
     <h1 class="stage">Field notes</h1>
     <p class="lede">Chapters unlock as you molt. Locked text is not a spoiler wall. It is a reminder to go do the work. Open notes link the exact bench. They do not carry answers.</p>
-    <div class="progress" id="dots" aria-hidden="true"></div>
+    <div class="progress" id="dots"></div>
 
     <article data-need="hello">
       <h2>0 · Hello</h2>
@@ -125,28 +135,7 @@
     </article>
   </main>
   <footer class="foot" id="foot"></footer>
-  <script src="/js/core.js"></script>
-  <script>
-    INSTAR.mountChrome("manual");
-    INSTAR.mountFoot();
-    var st = INSTAR.load();
-    document.getElementById("dots").innerHTML = INSTAR.ORDER.map(function (id) {
-      return '<span class="dot' + (st[id] ? " on" : "") + '" title="' + id + '"></span>';
-    }).join("");
-    document.querySelectorAll("article[data-need]").forEach(function (el) {
-      var need = el.getAttribute("data-need");
-      if (!st[need]) {
-        el.classList.add("locked");
-        var h = el.querySelector("h2");
-        if (h && !h.querySelector(".lock-note")) {
-          var note = document.createElement("span");
-          note.className = "sr-only lock-note";
-          note.textContent = " locked";
-          h.appendChild(note);
-        }
-      }
-    });
-  </script>
+  <script src="/js/pages.js?v=1.3.0"></script>
   <script defer src="https://hits.jonbailey.xyz/c.js" data-site="instar"></script>
 </body>
 </html>

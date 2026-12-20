@@ -24,7 +24,7 @@ Open the live site. Begin at Hello. The first molt is not on the page you see.
 
 Workbench (always open): `/workbench/`
 
-v1.2.1 keeps the same hashed gates. The spectrogram scales the whole recording into the frame. Hello can Continue the molt if you already shed a skin. Skip-to-content and main landmarks on every molt page. The workbench is a living lab (live dual pane, frequency, bit-planes, STFT sliders, RSA steps). Depth marks molt without scores. Optional Guide names the next neighborhood, never the lock. Optional Skins shows shed depth as dots only, off by default, names stay unspoken. The school installs as a quiet PWA.
+v1.3.0 keeps the same hashed gates. It is a polish pass: sharper layout from phone to wide desktop, clearer focus and reduced-motion handling, a proper icon set, a stricter content security policy with no inline scripts or styles, and a sturdier offline shell. The spectrogram scales the whole recording into the frame. Hello can Continue the molt if you already shed a skin. Skip-to-content and main landmarks on every molt page. The workbench is a living lab (live dual pane, frequency, bit-planes, STFT sliders, RSA steps). Depth marks molt without scores. Optional Guide names the next neighborhood, never the lock. Optional Skins shows shed depth as dots only, off by default, names stay unspoken. The school installs as a quiet PWA.
 
 ## Local
 
@@ -174,7 +174,7 @@ Seal / icon (after a favicon or install-chrome edit):
 python3 scripts/icon_check.py
 ```
 
-The icon check fails if `public/media/seal.jpg` is missing, a public door lost `rel=icon` or `apple-touch-icon`, or the webmanifest icon src drifted. It does not fetch and does not name a molt answer.
+The icon check fails if `public/media/seal.jpg` is missing, a page lost `/favicon.ico` or `/apple-touch-icon.png`, or a webmanifest icon under `/icons/` is missing or not its declared size. It does not fetch and does not name a molt answer.
 
 ## Deploy
 

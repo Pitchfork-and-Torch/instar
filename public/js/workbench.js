@@ -14,8 +14,11 @@
     const el = $(id);
     if (el) el.textContent = t;
   }
-  function reduced() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function say(kind, text) {
+    const el = $("bench-status");
+    if (!el) return;
+    el.className = kind ? "note " + kind : "note";
+    el.textContent = text;
   }
 
   const hist = [];
@@ -107,11 +110,15 @@
       : "no letters";
     box.setAttribute("role", "img");
     box.setAttribute("aria-label", "Letter frequency: " + summary);
-    box.innerHTML = LETTERS.map(function (L) {
+    box.textContent = "";
+    LETTERS.forEach(function (L) {
       const n = map[L] || 0;
       const h = max ? Math.max(n ? 4 : 2, Math.round((n / max) * 60)) : 2;
-      return "<i style=\"height:" + h + "px\" title=\"" + L + " " + n + "\"></i>";
-    }).join("");
+      const bar = document.createElement("i");
+      bar.style.height = h + "px";
+      bar.title = L + " " + n;
+      box.appendChild(bar);
+    });
   }
 
   function applyBook() {
@@ -302,33 +309,53 @@
       setText("s-out", "no file");
       return;
     }
-    if (kind === "lsb") {
-      const t = await INSTAR_STEGO.lsbExtract(f);
-      setText("s-out", t || "(no null-terminated UTF-8 in red LSB)");
-      pushHist("lsb", t);
-    } else {
-      const found = await INSTAR_STEGO.stringsDump(f, Number(val("s-min")) || 8);
-      setText("s-out", found.join("\n") || "(no strings)");
-      pushHist("strings", found[0] || "");
+    try {
+      if (kind === "lsb") {
+        const t = await INSTAR_STEGO.lsbExtract(f);
+        setText("s-out", t || "(no null-terminated UTF-8 in red LSB)");
+        pushHist("lsb", t);
+      } else {
+        const found = await INSTAR_STEGO.stringsDump(f, Number(val("s-min")) || 8);
+        setText("s-out", found.join("\n") || "(no strings)");
+        pushHist("strings", found[0] || "");
+      }
+      say("", "");
+    } catch (err) {
+      say("bad", "That file did not open. Try a PNG or JPEG.");
     }
   }
 
   async function runPlane() {
     const f = currentFile("s-file");
     if (!f) return;
-    await INSTAR_STEGO.drawBitPlane(f, $("s-plane"), val("s-ch"), val("s-bit"));
+    const zone = $("s-drop");
+    try {
+      await INSTAR_STEGO.drawBitPlane(f, $("s-plane"), val("s-ch"), val("s-bit"));
+      if (zone) zone.textContent = f.name + " loaded. Drop another, or click to choose.";
+      say("", "");
+    } catch (err) {
+      say("bad", "That file did not open as an image. Try a PNG or JPEG.");
+    }
   }
 
   async function runSpec(file) {
     const f = file || currentFile("p-file");
     if (!f) return;
     const can = $("p-can");
+    const zone = $("p-drop");
     try {
+      say("", "Painting " + f.name + ".");
+      await new Promise(function (resolve) {
+        setTimeout(resolve, 30);
+      });
       await INSTAR_SPEC.drawFile(f, can, specOpts());
-      if (can) can.setAttribute("aria-label", "Spectrogram");
+      if (can) can.setAttribute("aria-label", "Spectrogram of " + f.name);
+      if (zone) zone.textContent = f.name + " loaded. Drop another, or click to choose.";
       pushHist("spec", f.name);
+      say("", "");
     } catch (err) {
       if (can) can.setAttribute("aria-label", "Spectrogram did not paint");
+      say("bad", "The spectrogram did not paint. Try a WAV or MP3.");
     }
   }
 
@@ -481,6 +508,7 @@
         await runSpec(f);
       } catch (err) {
         if (can) can.setAttribute("aria-label", "Spectrogram did not paint");
+        say("bad", "The recording did not load.");
       }
     });
     ["p-nfft", "p-hop", "p-gain"].forEach(function (id) {
@@ -507,12 +535,16 @@
     $("h-in").addEventListener("input", applyHash);
     $("h-go").addEventListener("click", applyHash);
 
-    const hash = (location.hash || "").replace("#", "");
-    selectTool(TOOLS.indexOf(hash) >= 0 ? hash : "classical", true);
-    applyClassical();
-    if (!reduced()) {
-      /* live lab is already wired; no extra motion */
+    function toolFromHash() {
+      const hash = (location.hash || "").replace("#", "");
+      return TOOLS.indexOf(hash) >= 0 ? hash : "";
     }
+    selectTool(toolFromHash() || "classical", true);
+    window.addEventListener("hashchange", function () {
+      const tool = toolFromHash();
+      if (tool) selectTool(tool, true);
+    });
+    applyClassical();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

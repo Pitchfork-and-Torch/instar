@@ -1,12 +1,30 @@
 /*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: interest-cohort=(), camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline' https://hits.jonbailey.xyz https://static.cloudflareinsights.com; connect-src 'self' https://hits.jonbailey.xyz https://static.cloudflareinsights.com; media-src 'self' blob:; worker-src 'self' blob:
-  Cache-Control: public, max-age=0, must-revalidate
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://hits.jonbailey.xyz https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://hits.jonbailey.xyz https://static.cloudflareinsights.com https://cloudflareinsights.com; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 
-/fonts/*
+/fonts/fontshare/clash-display/*
   Cache-Control: public, max-age=31536000, immutable
+
+/fonts/fontshare/satoshi/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/fontshare/general-sans/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
 
 /og.jpg
   Cache-Control: public, max-age=86400
@@ -14,17 +32,14 @@
 /og.png
   Cache-Control: public, max-age=86400
 
-/index.html
-  Cache-Control: public, max-age=300
+/robots.txt
+  Cache-Control: public, max-age=3600
 
 /llms.txt
   Cache-Control: public, max-age=0, must-revalidate
 
 /sitemap.xml
   Cache-Control: public, max-age=0, must-revalidate
-
-/robots.txt
-  Cache-Control: public, max-age=3600
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -34,9 +49,5 @@
   Cache-Control: public, max-age=3600
 
 /VERSION
-  Cache-Control: public, max-age=300, must-revalidate
   Content-Type: text/plain; charset=utf-8
-
-/apple-touch-icon.png
-  Content-Type: image/png
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=300, must-revalidate

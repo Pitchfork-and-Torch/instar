@@ -7,13 +7,18 @@
   <meta name="description" content="INSTAR is an original seven-molt puzzle school for Cicada 3301 tradecraft. Not a Liber Primus solve. Atbash, Vigenere, book ciphers, LSB steganography, spectrograms, toy RSA, and runes.">
   <link rel="canonical" href="https://instar.jonbailey.xyz/">
   <meta name="theme-color" content="#080705">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="INSTAR">
+  <meta name="apple-mobile-web-app-title" content="INSTAR">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:title" content="INSTAR">
   <meta property="og:description" content="Seven molts. One emergence. A school for Cicada 3301 tradecraft. Not a Liber Primus solve.">
   <meta property="og:url" content="https://instar.jonbailey.xyz/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="INSTAR">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta property="og:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -23,17 +28,21 @@
   <meta name="twitter:creator" content="@suddenlyjon">
   <meta name="twitter:title" content="INSTAR">
   <meta name="twitter:description" content="Seven molts. One emergence. A school for Cicada 3301 tradecraft. Not a Liber Primus solve.">
-  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.2.1">
+  <meta name="twitter:image" content="https://instar.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta name="twitter:image:alt" content="INSTAR: a cicada wing in dark soil">
   <link rel="alternate" type="text/plain" href="https://instar.jonbailey.xyz/llms.txt">
-  <link rel="icon" href="/media/seal.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/media/seal.jpg">
+  <link rel="preload" href="/fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="/fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="/css/instar.css">
+  <link rel="stylesheet" href="/css/instar.css?v=1.3.0">
+  <script src="/js/core.js?v=1.3.0"></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"INSTAR","url":"https://instar.jonbailey.xyz/","applicationCategory":"EducationalApplication","operatingSystem":"Web","softwareVersion":"1.2.1","image":"https://instar.jonbailey.xyz/og.jpg?v=1.2.1","description":"Original puzzle school for Cicada 3301 cryptography tradecraft. Not a Liber Primus solve. Continue the molt from hello if you already shed a skin.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Pitchfork and Torch"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"INSTAR","url":"https://instar.jonbailey.xyz/","applicationCategory":"EducationalApplication","operatingSystem":"Web","softwareVersion":"1.3.0","image":"https://instar.jonbailey.xyz/og.jpg?v=1.3.0","description":"Original puzzle school for Cicada 3301 cryptography tradecraft. Not a Liber Primus solve. Continue the molt from hello if you already shed a skin.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Pitchfork and Torch"}}
   </script>
   <!--
     Not everything that is buried is dead.
@@ -43,13 +52,14 @@
     /static/clutch.txt
   -->
 </head>
-<body data-stage="hello">
+<body data-page="hello" data-stage="hello">
   <a class="skip" href="#main">Skip to hello</a>
   <header class="top" id="top"></header>
-  <main id="main" class="hello">
+  <noscript><p class="noscript">INSTAR runs in your browser. Turn on JavaScript to open the gates and the benches.</p></noscript>
+  <main id="main" class="hello" tabindex="-1">
     <div class="hello-inner">
       <h1>Hello.</h1>
-      <img class="seal" src="/media/seal.jpg" width="512" height="512" alt="A cracked bronze seal bearing a periodical cicada.">
+      <img class="seal" src="/media/seal.jpg" srcset="/media/seal-384.jpg 384w, /media/seal.jpg 1024w" sizes="168px" width="512" height="512" alt="A cracked bronze seal bearing a periodical cicada." decoding="async" fetchpriority="high">
       <p class="whisper">The soil is listening</p>
       <p class="disclaimer">A school. Not a Liber Primus solve.</p>
       <p class="continue" id="continue-molt" hidden>
@@ -58,14 +68,8 @@
     </div>
   </main>
   <footer class="foot" id="foot"></footer>
-  <script src="/js/puzzle.js"></script>
-  <script src="/js/core.js"></script>
-  <script>
-    INSTAR.mountChrome("hello");
-    INSTAR.mountFoot();
-    INSTAR.mark("hello");
-    INSTAR.mountContinue();
-  </script>
+  <script src="/js/puzzle.js?v=1.3.0"></script>
+  <script src="/js/pages.js?v=1.3.0"></script>
   <script defer src="https://hits.jonbailey.xyz/c.js" data-site="instar"></script>
 </body>
 </html>
